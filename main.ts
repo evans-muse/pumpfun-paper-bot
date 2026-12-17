@@ -16,16 +16,16 @@
 
 import { LAMPORTS_PER_SOL, runBot, type OrderInput, type Pubkey } from './vendor/makefun-bot.ts';
 
-// ---- parameters (v3, chosen by local grade + stress; see README) ----
+// ---- parameters (v4 tuned: stake 0.25, minBuyers 10, maxHold 600; dev +0.3132 SOL, chosen by local grade + stress; see README) ----
 const P = {
-  stakeSol: 0.05, // fixed stake per position
+  stakeSol: 0.25, // fixed stake per position
   minBuySol: 0.012, // never send a buy below the 0.01 SOL round-trip bar
   windowSlots: 300, // flow window (~2 minutes of slots)
   minAgeSlots: 150, // skip the first minute after creation
   minRealSol: 8, // curve must already hold this much real SOL
   maxRealSol: 70, // near completion the curve is someone else's exit
   minNetInSol: 2.0, // net SOL inflow over the window
-  minBuyers: 7, // distinct buying wallets in the window
+  minBuyers: 10, // distinct buying wallets in the window
   maxBuyerShare: 0.6, // one wallet dominating the flow is a setup, skip
   minPriceUp: 0.04, // price must be rising over the window...
   maxPriceUp: 0.5, // ...but not already vertical
@@ -35,7 +35,7 @@ const P = {
   stopLoss: 0.08,
   trailArm: 0.16, // trailing stop arms once up this much
   trailGiveBack: 0.09, // exit after giving back this share from the best value
-  maxHoldSlots: 900, // ~8 minutes, then out whatever happens
+  maxHoldSlots: 600, // ~8 minutes, then out whatever happens
   cooldownSlots: 900,
   maxEntriesPerCoin: 2,
   maxTotalEntries: 50,
