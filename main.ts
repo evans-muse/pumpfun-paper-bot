@@ -16,7 +16,7 @@
 
 import { LAMPORTS_PER_SOL, runBot, type OrderInput, type Pubkey } from './vendor/makefun-bot.ts';
 
-// ---- parameters (v3) ----
+// ---- parameters (v3, chosen by local grade + stress; see README) ----
 const P = {
   stakeSol: 0.05, // fixed stake per position
   minBuySol: 0.012, // never send a buy below the 0.01 SOL round-trip bar
